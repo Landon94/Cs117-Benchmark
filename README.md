@@ -210,19 +210,26 @@ RT-DETR-L improved mAP by 2.12 percentage points but required 3.06 times the inf
 
 The commands in Setup and experiments, step 6, reproduce the original baseline; the remaining rows refer to labeled sections of `notebooks/benchmark.ipynb`. The notebook saves each run to `results/<run_id>/` and mirrors that directory to `My Drive/BDD100K_Project/results/<run_id>/` in section 10. The recorded December 3 run in the supplied notebook is `20261203T172202031531Z_Tesla_T4`. In the table, `<run_id>` refers to the relevant saved run, not a literal folder name.
 
+The original baseline results are stored directly in `results/`.
+Additional notebook experiments export their metrics, predictions,
+and figures to `results/<run_id>/`.
+
+The recorded notebook run is `20261203T172202031531Z_Tesla_T4`.
+In the table below, `<run_id>` refers to the corresponding
+experiment output directory.
+
 | Result | Produced by | Saved output |
 | --- | --- | --- |
-| Slides 3 and 5: YOLO11m baseline — 20.56% mAP, 13.01 ms/image | Step 6, `python -m src.run_checkin` with `--model yolo11m.pt` | [`results/yolo11m_test.json`](results/yolo11m_test.json); rerun outputs under `results/reproduced/` |
-| Slide 5: RT-DETR-L — 22.68% mAP, 39.88 ms/image | Step 6, `python -m src.run_checkin` with `--model rtdetr-l.pt` | [`results/rtdetr_l_test.json`](results/rtdetr_l_test.json); rerun outputs under `results/reproduced/` |
-| Slide 5: 2.12-point gain and 3.06× inference latency | Calculate difference in mAP (×100) and ratio of mean latency from the two original JSON files | `results/yolo11m_test.json`, `results/rtdetr_l_test.json` |
-| Slide 2: day, night, and dusk example inputs | `notebooks/benchmark.ipynb`, section 7 | `results/<run_id>/figures/01_input_examples.png`, `input_examples.json` |
-| Slide 3: dataset split sizes (5,000/1,000/1,000) | `configs/experiment.yaml`, `splits/*.txt`; notebook sections 1 and 7 | Committed config and split lists; `results/<run_id>/test_manifest.txt`, `run_config.json` |
-| Slide 4: pipeline illustration | `notebooks/benchmark.ipynb`, section 8 (expanded pipeline diagram) | `results/<run_id>/figures/02_pipeline.png` |
-| Slide 6: day vs. night mAP — YOLO 0.276/0.152; RT-DETR 0.351/0.174 | `notebooks/benchmark.ipynb`, section 6b (pretrained) | `results/<run_id>/day_night_results.json`, `lighting_metadata.json`, per-model lighting metrics, `figures/day_night.png` |
-| Slide 6: latency across T4 and A100 — YOLO 14.82/11.44 ms; RT-DETR 42.90/22.31 ms | `notebooks/benchmark.ipynb`, section 6 (historical values); new measurements via sections 1–5 on both GPUs | `results/<run_id>/historical_device_results.json`, `figures/historical_device_comparison.png`; original per-device measurement files should also be retained |
-| Slide 7: nighttime failure — YOLO 1/8 matched; RT-DETR 5/8 matched, 10 unmatched | `notebooks/benchmark.ipynb`, section 9 (saved fine-tuned weights in the recorded run) | `results/<run_id>/figures/05_nighttime_failure.png`, `failure_examples.json`, `failure_scan.json` |
-| Slide 8: daytime failure — YOLO 3/7 matched; RT-DETR 7/7 matched, 29 unmatched | `notebooks/benchmark.ipynb`, section 9 (saved fine-tuned weights in the recorded run) | `results/<run_id>/figures/03_failure_1.png` in the recorded run, `failure_examples.json`, `failure_scan.json` |
-| Supplemental: training history and fine-tuned comparison | `notebooks/benchmark.ipynb`, sections 3–5 and 10 | `results/<run_id>/YOLO11m_training.csv`, `RT-DETR-L_training.csv`, `figures/training_validation.png`, `figures/pretrained_vs_finetuned.png`, `test_results.csv` |
+| Slide 2: Daytime, nighttime, and dusk input examples | `notebooks/benchmark.ipynb`, Section 7 | `results/<run_id>/figures/01_input_examples.png`, `results/<run_id>/input_examples.json` |
+| Slide 3: Dataset splits (5,000 train, 1,000 validation, 1,000 test) | `configs/experiment.yaml`, notebook Sections 1 and 7 | `splits/train.txt`, `splits/val.txt`, `splits/test.txt` |
+| Slides 3 and 5: YOLO11m baseline (20.56%, 13.01 ms) | `python -m src.run_checkin` with `--model yolo11m.pt` using the full benchmark command in Setup and experiments | `results/yolo11m_test.json` |
+| Slide 4: Evaluation pipeline | `notebooks/benchmark.ipynb`, Section 8 (expanded pipeline diagram) | `results/<run_id>/figures/02_pipeline.png` |
+| Slide 5: RT-DETR-L benchmark (22.68%, 39.88 ms) | `python -m src.run_checkin` with `--model rtdetr-l.pt` using the full benchmark command in Setup and experiments | `results/rtdetr_l_test.json` |
+| Slide 5: 2.12 percentage-point improvement and 3.06x latency | Difference in mAP and ratio of inference times from the original benchmark results | `results/yolo11m_test.json`, `results/rtdetr_l_test.json` |
+| Slide 6: Daytime vs. nighttime detection accuracy | `notebooks/benchmark.ipynb`, Section 6b | `results/<run_id>/day_night_results.json`, `results/<run_id>/figures/day_night.png` |
+| Slide 6: T4 vs. A100 inference latency | `notebooks/benchmark.ipynb`, Sections 1–5 on each GPU; historical measurements plotted in Section 6 | `results/<run_id>/historical_device_results.json`, `results/<run_id>/figures/historical_device_comparison.png` |
+| Slide 7: Nighttime failure visualization | `notebooks/benchmark.ipynb`, Section 9 | `results/<run_id>/figures/05_nighttime_failure.png`, `results/<run_id>/failure_examples.json` |
+| Slide 8: Daytime failure visualization | `notebooks/benchmark.ipynb`, Section 9 | `results/<run_id>/figures/03_failure_1.png`, `results/<run_id>/failure_examples.json` |
 
 For all notebook benchmarks, the saved `pretrained_<model>_metrics.json` / `finetuned_<model>_metrics.json`, corresponding prediction JSON files, `test_ground_truth.json`, `test_manifest.txt` and `run_config.json` provide the underlying data and configuration. Section 10 exports `test_results.csv` with the accuracy and latency comparison.
 
