@@ -1,0 +1,16 @@
+{
+  "run_finetuning": false,
+  "epochs": 10,
+  "device": "Tesla T4",
+  "image_size": 640,
+  "seed": 42,
+  "n_test": 1000,
+  "models": {
+    "YOLO11m": "yolo11m.pt",
+    "RT-DETR-L": "rtdetr-l.pt"
+  },
+  "data_source": "separate_archives",
+  "git_commit": "410b87a042710035748d0ff268f5109de4f1612b",
+  "torch_version": "2.14.1+cu130",
+  "ultralytics_version": "8.4.226"
+}
