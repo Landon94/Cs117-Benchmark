@@ -39,6 +39,7 @@ The repository uses its existing layout, with the experiment notebook in `notebo
 | [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [PyYAML](https://pyyaml.org/), [ijson](https://github.com/ICRAR/ijson), [Matplotlib](https://matplotlib.org/), [Pandas](https://pandas.pydata.org/), and [Pillow](https://python-pillow.org/) | External dependencies for model execution, data processing, configuration parsing, visualization, and output tables. |
 | [Google Colab](https://colab.research.google.com/) | GPU runtime and Google Drive integration for the main notebook. |
 | [ChatGPT](https://chatgpt.com/) (OpenAI) | Substantial assistance with `notebooks/benchmark.ipynb`, including training configuration, plotting, failure-case selection/matching, optional-training control, and result export, as well as drafting this README. |
+| ClaudeAI | Substantial assistance with all code under `src/`|
 
 The model architectures and training implementation are supplied by Ultralytics; our project implements the dataset adaptation, evaluation and comparison workflow around them. No vendored external model source is present in the supplied repository. Any additional copied starter code, tutorials, AI-generated functions in other modules, or fork ancestry should also be credited here if used by the team.
 
