@@ -41,7 +41,7 @@ The repository uses its existing layout, with the experiment notebook in `notebo
 | [ChatGPT](https://chatgpt.com/) (OpenAI) | Substantial assistance with `notebooks/benchmark.ipynb`, including training configuration, plotting, failure-case selection/matching, optional-training control, and result export, as well as drafting this README. |
 | ClaudeAI | Substantial assistance with all code under `src/`|
 
-The model architectures and training implementation are supplied by Ultralytics; our project implements the dataset adaptation, evaluation and comparison workflow around them. No vendored external model source is present in the supplied repository. Any additional copied starter code, tutorials, AI-generated functions in other modules, or fork ancestry should also be credited here if used by the team.
+The model architectures and training implementation are supplied by Ultralytics; our project implements the dataset adaptation, evaluation and comparison workflow around them. No vendored external model source is present in the supplied repository.
 
 ## Setup and experiments
 
