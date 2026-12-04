@@ -17,10 +17,10 @@
 
 - Added subset preparation and loading for BDD100K and integrated the prepared subset into the benchmark runner in `src/run_checkin.py` (`f3729e6`, `8f85897`).
 - Integrated the pretrained YOLO11m and RT-DETR-L baseline runs into `notebooks/benchmark.ipynb` and repaired the shared-class import and duplicate evaluator definition in `src/evaluation.py` (`a0d0136`, `35afd74`).
-- Shared slide preparation and review with the full team. Presented slide 1 and co-presented slide 2 with Yilay, introducing the team and its research question.
+- Shared slide preparation and review with the full team. Presented slide 1 and 2, introducing the team and its research question.
 
 ## Yilay Firstenberg
 
 - Added the check-in benchmark workflow in `src/run_checkin.py` to run a detector on a selected BDD100K subset and save measured results and predictions (`a3d7713`).
 - Documented how to reproduce the baseline in `docs/checkin_runbook.md`, added the check-in dependencies, and added tests in `tests/test_run_checkin.py` for result writing and rejection of placeholder scores (`a3d7713`).
-- Shared slide preparation and review with the full team. Co-presented slide 2 with Caleb and presented slides 3–4, covering the dataset, baseline, and evaluation pipeline.
+- Shared slide preparation and review with the full team. Presented slide presented slides 3–4, covering the dataset, baseline, and evaluation pipeline.
