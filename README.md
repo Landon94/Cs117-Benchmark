@@ -4,7 +4,7 @@ CS 117 Computer Vision — Team 2: Andreas Nielsen, Landon Karkut, Caleb Vergene
 
 ## Summary
 
-We investigate the trade-off between object detection accuracy and inference latency by comparing YOLO11m and RT-DETR-L on driving scenes from BDD100K using a common evaluation pipeline. On 1,000 held-out images, the COCO-pretrained RT-DETR-L achieved 22.68% mAP@0.5:0.95 versus 20.56% for YOLO11m, an improvement of 2.12 percentage points, but required 39.88 ms/image rather than 13.01 ms/image on a Tesla T4 (3.06× the inference time). We also investigate the effects of lighting conditions, GPU hardware, and optional domain-specific fine-tuning, and visualize detection failures.
+We compare YOLO11m and RT-DETR-L on BDD100K driving scenes using a shared object-detection evaluation pipeline. In the final December 3 Tesla T4 run, pretrained RT-DETR-L scored 25.08% mAP@0.5:0.95 at 40.84 ms/image, and pretrained YOLO11m scored 22.03% at 13.09 ms/image. After fine-tuning, RT-DETR-L reached 28.22% mAP and YOLO11m reached 19.56% mAP on that run’s test selection.
 
 ## Code map
 
@@ -195,50 +195,32 @@ python -m unittest discover -s tests
 
 ## Results
 
-### Main presentation results (pretrained models)
+### Final results (December 3, Tesla T4)
 
-The original check-in measurements used for slides 3 and 5 are saved in the repository. Both models were evaluated on 1,000 held-out driving images using the same shared-class metric.
+The team reproduced the December 3 run. The [run directory](results/20261203T172202031531Z_Tesla_T4) contains the measured results, predictions, training logs, exported figures, [test manifest](results/20261203T172202031531Z_Tesla_T4/test_manifest.txt), and [run configuration](results/20261203T172202031531Z_Tesla_T4/run_config.json). The table below comes from the [exported test results](results/20261203T172202031531Z_Tesla_T4/test_results.csv).
 
-| Model | mAP@0.5:0.95 | Mean inference latency (T4) |
-| --- | ---: | ---: |
-| YOLO11m (baseline) | 20.56% | 13.01 ms/image |
-| RT-DETR-L | 22.68% | 39.88 ms/image |
+| Model | Pretrained mAP@0.5:0.95 | Pretrained ms/image | Fine-tuned mAP@0.5:0.95 | Fine-tuned ms/image |
+| --- | ---: | ---: | ---: | ---: |
+| YOLO11m | 22.03% | 13.09 | 19.56% | 14.19 |
+| RT-DETR-L | 25.08% | 40.84 | 28.22% | 42.86 |
 
-RT-DETR-L improved mAP by 2.12 percentage points but required 3.06 times the inference time of YOLO11m. This is a model-level comparison, not a measurement of end-to-end autonomous driving latency.
+### Presentation baseline
+
+Slides 3 and 5 used the original check-in measurements on 1,000 held-out driving images. RT-DETR-L scored 22.68% mAP at 39.88 ms/image, and YOLO11m scored 20.56% at 13.01 ms/image. The original test selection and the December 3 selection have separate manifests.
 
 ### Result-to-code traceability
 
-The commands in Setup and experiments, step 6, reproduce the original baseline; the remaining rows refer to labeled sections of `notebooks/benchmark.ipynb`. The notebook saves each run to `results/<run_id>/` and mirrors that directory to `My Drive/BDD100K_Project/results/<run_id>/` in section 10. The recorded December 3 run in the supplied notebook is `20261203T172202031531Z_Tesla_T4`. In the table, `<run_id>` refers to the relevant saved run, not a literal folder name.
-
-The original baseline results are stored directly in `results/`.
-Additional notebook experiments export their metrics, predictions,
-and figures to `results/<run_id>/`.
-
-The recorded notebook run is `20261203T172202031531Z_Tesla_T4`.
-In the table below, `<run_id>` refers to the corresponding
-experiment output directory.
-
 | Result | Produced by | Saved output |
 | --- | --- | --- |
-| Slide 2: Daytime, nighttime, and dusk input examples | `notebooks/benchmark.ipynb`, Section 7 | `results/<run_id>/figures/01_input_examples.png`, `results/<run_id>/input_examples.json` |
-| Slide 3: Dataset splits (5,000 train, 1,000 validation, 1,000 test) | `configs/experiment.yaml`, notebook Sections 1 and 7 | `splits/train.txt`, `splits/val.txt`, `splits/test.txt` |
-| Slides 3 and 5: YOLO11m baseline (20.56%, 13.01 ms) | `python -m src.run_checkin` with `--model yolo11m.pt` using the full benchmark command in Setup and experiments | `results/yolo11m_test.json` |
-| Slide 4: Evaluation pipeline | `notebooks/benchmark.ipynb`, Section 8 (expanded pipeline diagram) | `results/<run_id>/figures/02_pipeline.png` |
-| Slide 5: RT-DETR-L benchmark (22.68%, 39.88 ms) | `python -m src.run_checkin` with `--model rtdetr-l.pt` using the full benchmark command in Setup and experiments | `results/rtdetr_l_test.json` |
-| Slide 5: 2.12 percentage-point improvement and 3.06x latency | Difference in mAP and ratio of inference times from the original benchmark results | `results/yolo11m_test.json`, `results/rtdetr_l_test.json` |
-| Slide 6: Daytime vs. nighttime detection accuracy | `notebooks/benchmark.ipynb`, Section 6b | `results/<run_id>/day_night_results.json`, `results/<run_id>/figures/day_night.png` |
-| Slide 6: T4 vs. A100 inference latency | `notebooks/benchmark.ipynb`, Sections 1–5 on each GPU; historical measurements plotted in Section 6 | `results/<run_id>/historical_device_results.json`, `results/<run_id>/figures/historical_device_comparison.png` |
-| Slide 7: Nighttime failure visualization | `notebooks/benchmark.ipynb`, Section 9 | `results/<run_id>/figures/05_nighttime_failure.png`, `results/<run_id>/failure_examples.json` |
-| Slide 8: Daytime failure visualization | `notebooks/benchmark.ipynb`, Section 9 | `results/<run_id>/figures/03_failure_1.png`, `results/<run_id>/failure_examples.json` |
+| Slide 2: Daylight, nighttime, and dusk examples | Notebook §7 | [Input examples](results/20261203T172202031531Z_Tesla_T4/figures/01_input_examples.png) |
+| Slides 3 and 5: Original pretrained accuracy and latency | `src/run_checkin.py`, the two commands in Setup step 6 | [YOLO11m](results/yolo11m_test.json), [RT-DETR-L](results/rtdetr_l_test.json) |
+| Slide 4: Evaluation pipeline | Notebook §8 | [Pipeline figure](results/20261203T172202031531Z_Tesla_T4/figures/02_pipeline.png) |
+| Slide 6: Day vs. night accuracy | Notebook §6b | [Lighting results](results/20261203T172202031531Z_Tesla_T4/day_night_results.json), [chart](results/20261203T172202031531Z_Tesla_T4/figures/day_night.png) |
+| Slide 6: T4 vs. A100 inference latency | Notebook §6 plots the recorded device values | [Device results](results/20261203T172202031531Z_Tesla_T4/historical_device_results.json), [chart](results/20261203T172202031531Z_Tesla_T4/figures/historical_device_comparison.png) |
+| Slides 7 and 8: Nighttime and daytime detection failures | Notebook §9 | [Failure records](results/20261203T172202031531Z_Tesla_T4/failure_examples.json), [nighttime example](results/20261203T172202031531Z_Tesla_T4/figures/05_nighttime_failure.png), [daytime example](results/20261203T172202031531Z_Tesla_T4/figures/03_failure_1.png) |
+| December 3 pretrained and fine-tuned accuracy and latency | Notebook §§1–5 and §10 | [Pretrained metrics](results/20261203T172202031531Z_Tesla_T4/pretrained_results.json), [fine-tuned metrics](results/20261203T172202031531Z_Tesla_T4/finetuned_results.json), [comparison table](results/20261203T172202031531Z_Tesla_T4/test_results.csv) |
+| December 3 fine-tuning histories | Notebook §3 and §10 | [YOLO11m training log](results/20261203T172202031531Z_Tesla_T4/YOLO11m_training.csv), [RT-DETR-L training log](results/20261203T172202031531Z_Tesla_T4/RT-DETR-L_training.csv) |
 
-For all notebook benchmarks, the saved `pretrained_<model>_metrics.json` / `finetuned_<model>_metrics.json`, corresponding prediction JSON files, `test_ground_truth.json`, `test_manifest.txt` and `run_config.json` provide the underlying data and configuration. Section 10 exports `test_results.csv` with the accuracy and latency comparison.
+Notebook references point to [`notebooks/benchmark.ipynb`](notebooks/benchmark.ipynb). Section 10 exports new runs to `results/<run_id>/` and mirrors them to the shared Drive.
 
-### Interpretation and limitations
-
-The recorded December 3 notebook run used the separate-archive test selection and reports different pretrained scores (YOLO11m 22.03%, RT-DETR-L 25.08%) than the original check-in/presentation baseline. Its fine-tuned scores are 19.56% and 28.22%, respectively. These are separate measurements and should not be substituted for the original baseline. The hardware plot contains manually recorded historical values rather than measurements recomputed by plotting the chart; original device-run outputs and checkpoint provenance are needed to verify those values independently.
-
-Both pretrained models performed worse on the nighttime subset. The selected qualitative examples show missed objects and unmatched predictions; they do not establish dataset-wide false-positive rates or isolate the effects of occlusion, lighting or object size. In the recorded notebook run, failure figures use fine-tuned weights while the main presentation baseline uses pretrained weights. Reproducing the exact failure cases therefore requires the same saved checkpoints, image selection, and software settings.
-
-### Saving and verifying submission outputs
-
-After running section 10, copy the relevant run directory or directories from `My Drive/BDD100K_Project/results/` into this repository's `results/` directory. Keep the original check-in JSON files as well. The supplied repository snapshot contains the original baseline JSON files and the executed notebook with displayed figures, but not the exported December 3 run directory, the original standalone prediction files, or separate raw device-run records. Those exports must be added to `results/` to complete the evidence trail. Do not overwrite historical results with a quick run. Large files should be shared through Drive rather than committed when they exceed GitHub's file limit.
+Inference timings cover the model forward pass. The device chart plots saved historical values. The selected failure examples illustrate missed objects and unmatched predictions. The December 3 failure figures use fine-tuned weights, with their example selection recorded in the exported run.
