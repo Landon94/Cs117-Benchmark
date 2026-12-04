@@ -23,4 +23,4 @@
 
 - Added the check-in benchmark workflow in `src/run_checkin.py` to run a detector on a selected BDD100K subset and save measured results and predictions (`a3d7713`).
 - Documented how to reproduce the baseline in `docs/checkin_runbook.md`, added the check-in dependencies, and added tests in `tests/test_run_checkin.py` for result writing and rejection of placeholder scores (`a3d7713`).
-- Shared slide preparation and review with the full team. Presented slide presented slides 3–4, covering the dataset, baseline, and evaluation pipeline.
+- Shared slide preparation and review with the full team. Presented slides 3–4, covering the dataset, baseline, and evaluation pipeline.
